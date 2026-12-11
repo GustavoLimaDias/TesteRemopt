@@ -42,6 +42,19 @@ const cartSlice = createSlice({
     itemRemoved(state, action: PayloadAction<number>) {
       state.items = state.items.filter((item) => item.product.id !== action.payload);
     },
+    cartCleared(state) {
+      state.items = [];
+    },
+    /**
+     * Guarda o preço e o estoque mais recentes. A quantidade não muda sozinha: se passou do
+     * estoque, a tela avisa e a pessoa decide (veja selectHasStockProblem).
+     */
+    productsRefreshed(state, action: PayloadAction<Product[]>) {
+      for (const product of action.payload) {
+        const item = findItem(state.items, product.id);
+        if (item) item.product = product;
+      }
+    },
     cartOpened(state) {
       state.isOpen = true;
     },
@@ -51,8 +64,15 @@ const cartSlice = createSlice({
   },
 });
 
-export const { itemAdded, quantityChanged, itemRemoved, cartOpened, cartClosed } =
-  cartSlice.actions;
+export const {
+  itemAdded,
+  quantityChanged,
+  itemRemoved,
+  cartCleared,
+  productsRefreshed,
+  cartOpened,
+  cartClosed,
+} = cartSlice.actions;
 export const cartReducer = cartSlice.reducer;
 
 interface StateWithCart {
@@ -60,6 +80,8 @@ interface StateWithCart {
 }
 
 export const getSubtotalCents = ({ product, quantity }: CartItem) => product.priceCents * quantity;
+
+export const hasStockProblem = ({ product, quantity }: CartItem) => quantity > product.stock;
 
 export const selectCartItems = (state: StateWithCart) => state.cart.items;
 
@@ -73,3 +95,6 @@ export const selectCartCount = (state: StateWithCart) =>
 
 export const selectCartTotalCents = (state: StateWithCart) =>
   state.cart.items.reduce((total, item) => total + getSubtotalCents(item), 0);
+
+export const selectHasStockProblem = (state: StateWithCart) =>
+  state.cart.items.some(hasStockProblem);

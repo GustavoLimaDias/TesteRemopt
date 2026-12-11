@@ -1,12 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import type { Product } from '@/types/api';
 import {
+  cartCleared,
   cartReducer,
   itemAdded,
   itemRemoved,
+  productsRefreshed,
   quantityChanged,
   selectCartCount,
   selectCartTotalCents,
+  selectHasStockProblem,
   selectQuantityInCart,
 } from './cartSlice';
 
@@ -76,6 +79,46 @@ describe('remover do carrinho', () => {
     );
 
     expect(state.cart.items.map((item) => item.product.id)).toEqual([candy.id]);
+  });
+});
+
+describe('esvaziar o carrinho', () => {
+  it('remove todos os itens', () => {
+    const state = cartAfter(itemAdded({ product: rice, quantity: 1 }), cartCleared());
+
+    expect(state.cart.items).toEqual([]);
+  });
+});
+
+describe('quando a API informa dados novos de um produto', () => {
+  it('atualiza preço e estoque, mas mantém a quantidade que a pessoa escolheu', () => {
+    const state = cartAfter(
+      itemAdded({ product: rice, quantity: 4 }),
+      productsRefreshed([{ ...rice, priceCents: 3000, stock: 2 }]),
+    );
+
+    expect(state.cart.items).toEqual([
+      { product: { ...rice, priceCents: 3000, stock: 2 }, quantity: 4 },
+    ]);
+  });
+
+  it('acusa problema de estoque até a pessoa ajustar a quantidade', () => {
+    const outdated = cartAfter(
+      itemAdded({ product: rice, quantity: 4 }),
+      productsRefreshed([{ ...rice, stock: 2 }]),
+    );
+    const adjusted = {
+      cart: cartReducer(outdated.cart, quantityChanged({ productId: rice.id, quantity: 2 })),
+    };
+
+    expect(selectHasStockProblem(outdated)).toBe(true);
+    expect(selectHasStockProblem(adjusted)).toBe(false);
+  });
+
+  it('não coloca no carrinho um produto que não estava lá', () => {
+    const state = cartAfter(productsRefreshed([rice]));
+
+    expect(state.cart.items).toEqual([]);
   });
 });
 

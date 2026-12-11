@@ -7,6 +7,12 @@ interface ListProductsParams {
   limit?: number;
 }
 
+/** O que o backend recebe na compra: nada de preço, que vem sempre do banco. */
+interface OrderItemInput {
+  productId: number;
+  quantity: number;
+}
+
 export const api = createApi({
   reducerPath: 'api',
   baseQuery: fetchBaseQuery({ baseUrl: '/api' }),
@@ -22,6 +28,14 @@ export const api = createApi({
       }),
       providesTags: ['Products'],
     }),
+    getProduct: build.query<Product, number>({
+      query: (id) => `/products/${id}`,
+    }),
+    createOrder: build.mutation<Order, OrderItemInput[]>({
+      query: (items) => ({ url: '/orders', method: 'POST', body: { items } }),
+      // Uma compra recusada também indica que o estoque na tela está velho, então a lista é recarregada.
+      invalidatesTags: (order) => (order ? ['Products', 'Orders'] : ['Products']),
+    }),
     getOrders: build.query<Paginated<Order>, { page?: number; limit?: number }>({
       query: (params) => ({ url: '/orders', params }),
       providesTags: ['Orders'],
@@ -29,4 +43,4 @@ export const api = createApi({
   }),
 });
 
-export const { useGetProductsQuery, useGetOrdersQuery } = api;
+export const { useGetProductsQuery, useGetOrdersQuery, useCreateOrderMutation } = api;

@@ -5,6 +5,7 @@ import { getSubtotalCents, itemRemoved, quantityChanged, type CartItem } from '@
 import { useAppDispatch } from '@/store/hooks';
 import { formatCents } from '@/utils/money';
 import { QuantityField } from '../QuantityField';
+import { StockWarning } from './StockWarning';
 
 export function CartLine({ item }: { item: CartItem }) {
   const dispatch = useAppDispatch();
@@ -29,6 +30,7 @@ export function CartLine({ item }: { item: CartItem }) {
           productName={product.name}
           value={quantity}
           max={product.stock}
+          disabled={product.stock === 0}
           onChange={(newQuantity) =>
             dispatch(quantityChanged({ productId: product.id, quantity: newQuantity }))
           }
@@ -43,11 +45,7 @@ export function CartLine({ item }: { item: CartItem }) {
         </Button>
       </Stack>
 
-      {quantity === product.stock && (
-        <Typography variant="caption" role="status" sx={{ color: 'warning.main' }}>
-          Você já tem todo o estoque disponível deste produto.
-        </Typography>
-      )}
+      <StockWarning item={item} />
     </Stack>
   );
 }

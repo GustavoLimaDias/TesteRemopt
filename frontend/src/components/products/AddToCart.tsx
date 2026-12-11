@@ -57,5 +57,5 @@ function describeCart(quantityInCart: number, canAdd: boolean): string {
   if (quantityInCart === 0) return '';
   return canAdd
     ? `${quantityInCart} no carrinho`
-    : `${quantityInCart} no carrinho, que é todo o estoque`;
+    : `${quantityInCart} no carrinho, não há mais em estoque`;
 }
