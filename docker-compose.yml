@@ -34,5 +34,37 @@ services:
       timeout: 3s
       retries: 20
 
+  # Serviços de teste: só sobem com `--profile test`
+  db-test:
+    image: postgres:16-alpine
+    profiles: [test]
+    environment:
+      POSTGRES_USER: mercado
+      POSTGRES_PASSWORD: mercado
+      POSTGRES_DB: mercado_test
+      POSTGRES_INITDB_ARGS: --locale-provider=icu --icu-locale=pt-BR
+    # Banco descartável, guardado em memória
+    tmpfs:
+      - /var/lib/postgresql/data
+    # Porta só para rodar os testes fora do Docker, com `npm test`
+    ports:
+      - '5433:5432'
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -h 127.0.0.1 -U mercado -d mercado_test']
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  backend-test:
+    build:
+      context: ./backend
+      target: test
+    profiles: [test]
+    environment:
+      TEST_DATABASE_URL: postgres://mercado:mercado@db-test:5432/mercado_test
+    depends_on:
+      db-test:
+        condition: service_healthy
+
 volumes:
   db-data:
