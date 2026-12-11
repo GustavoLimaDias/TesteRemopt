@@ -3,6 +3,7 @@ import Container from '@mui/material/Container';
 import { AppRouterCacheProvider } from '@mui/material-nextjs/v16-appRouter';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
+import { CartDrawer } from '@/components/cart/CartDrawer';
 import { Header } from '@/components/Header';
 import { Providers } from './providers';
 
@@ -21,6 +22,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <Container component="main" maxWidth="lg" sx={{ py: { xs: 3, sm: 5 } }}>
               {children}
             </Container>
+            <CartDrawer />
           </Providers>
         </AppRouterCacheProvider>
       </body>

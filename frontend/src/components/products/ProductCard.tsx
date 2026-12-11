@@ -3,6 +3,7 @@ import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import type { Product } from '@/types/api';
 import { PriceTag } from '../PriceTag';
+import { AddToCart } from './AddToCart';
 import { StockLabel } from './StockLabel';
 
 export function ProductCard({ product }: { product: Product }) {
@@ -29,6 +30,7 @@ export function ProductCard({ product }: { product: Product }) {
         <PriceTag cents={product.priceCents} muted={isSoldOut} />
         <StockLabel stock={product.stock} />
       </Stack>
+      <AddToCart product={product} />
     </Paper>
   );
 }

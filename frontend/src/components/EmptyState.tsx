@@ -14,9 +14,7 @@ export function EmptyState({ title, description, action }: EmptyStateProps) {
       <Typography variant="h2" component="p">
         {title}
       </Typography>
-      <Typography color="text.secondary" sx={{ mt: 1, mb: 3 }}>
-        {description}
-      </Typography>
+      <Typography sx={{ color: 'text.secondary', mt: 1, mb: 3 }}>{description}</Typography>
       {action}
     </Box>
   );

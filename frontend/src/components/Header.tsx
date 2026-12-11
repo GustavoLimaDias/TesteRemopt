@@ -7,6 +7,7 @@ import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { CartButton } from './cart/CartButton';
 
 const pages = [{ href: '/', label: 'Produtos' }];
 
@@ -25,6 +26,7 @@ export function Header() {
         sx={{
           display: 'flex',
           flexWrap: 'wrap',
+          justifyContent: 'space-between',
           alignItems: 'center',
           columnGap: 3,
           py: 1,
@@ -49,7 +51,6 @@ export function Header() {
             order: { xs: 3, sm: 0 },
             width: { xs: '100%', sm: 'auto' },
             flexGrow: 1,
-            ml: { xs: -1, sm: 0 },
           }}
         >
           {pages.map(({ href, label }) => {
@@ -71,6 +72,8 @@ export function Header() {
             );
           })}
         </Box>
+
+        <CartButton />
       </Container>
     </AppBar>
   );
