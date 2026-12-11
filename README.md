@@ -244,3 +244,9 @@ docker-compose.yml
 - **Logs estruturados** e métricas.
 
 `npm audit` no backend aponta um alerta moderado no `uuid`, trazido pelo Sequelize 6. Ele afeta só as funções v3, v5 e v6 quando recebem um buffer, e o Sequelize usa apenas a v1 e a v4, sem buffer. A correção sugerida pelo npm é voltar ao Sequelize 3, então o alerta foi mantido.
+
+## Uso de IA
+
+Usei IA como ferramenta no desenvolvimento do código, dos testes, da configuração do Docker e da documentação. Parti de uma especificação minha, com a arquitetura e as regras principais: dinheiro em centavos, compra em transação com lock de estoque, formato dos erros e casos de teste obrigatórios.
+
+O resultado foi conferido com testes automatizados em um PostgreSQL real, subindo o projeto do zero com Docker e testando o fluxo de compra na tela, inclusive com falta de estoque e compras simultâneas.
