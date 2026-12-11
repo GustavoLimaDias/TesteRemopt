@@ -1,2 +1,2 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# Todo texto usa LF: os arquivos rodam em containers Linux mesmo quando o clone é feito no Windows
+* text=auto eol=lf
