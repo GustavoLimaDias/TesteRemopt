@@ -1,10 +1,15 @@
 import type { Transaction } from 'sequelize';
 import { sequelize } from '../database/connection';
-import { InsufficientStockError, OrderTotalTooLargeError } from '../errors/order-errors';
+import {
+  InsufficientStockError,
+  OrderNotFoundError,
+  OrderTotalTooLargeError,
+} from '../errors/order-errors';
 import { ProductNotFoundError } from '../errors/product-errors';
 import { Order, OrderItem, Product } from '../models';
 import { toOrderResponse, type OrderResponse } from '../serializers/order.serializer';
-import { MAX_INTEGER } from '../validators/common.schema';
+import { buildPageMeta, toLimitOffset } from '../utils/pagination';
+import { MAX_INTEGER, type Pagination } from '../validators/common.schema';
 import type { OrderItemInput } from '../validators/order.schema';
 
 /** Quantidade pedida de cada produto: productId -> quantity. */
@@ -39,6 +44,28 @@ export async function createOrder(items: OrderItemInput[]): Promise<OrderRespons
 
     return toOrderResponse(order);
   });
+}
+
+export async function listOrders(pagination: Pagination) {
+  const { rows, count } = await Order.findAndCountAll({
+    ...withItems,
+    // Sem o distinct, uma compra com três itens contaria como três compras.
+    distinct: true,
+    order: [
+      ['createdAt', 'DESC'],
+      ['id', 'DESC'],
+      ['items', 'id', 'ASC'],
+    ],
+    ...toLimitOffset(pagination),
+  });
+
+  return { data: rows.map(toOrderResponse), meta: buildPageMeta(pagination, count) };
+}
+
+export async function getOrder(id: number): Promise<OrderResponse> {
+  const order = await Order.findByPk(id, { ...withItems, order: [['items', 'id', 'ASC']] });
+  if (!order) throw new OrderNotFoundError(id);
+  return toOrderResponse(order);
 }
 
 /** Junta itens repetidos, para conferir o estoque contra a soma e não contra cada um isolado. */

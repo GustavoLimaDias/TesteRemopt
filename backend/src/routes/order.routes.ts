@@ -4,3 +4,5 @@ import * as orderController from '../controllers/order.controller';
 export const orderRoutes = Router();
 
 orderRoutes.post('/', orderController.createOrder);
+orderRoutes.get('/', orderController.listOrders);
+orderRoutes.get('/:id', orderController.getOrder);

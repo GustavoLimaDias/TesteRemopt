@@ -24,3 +24,9 @@ export class OrderTotalTooLargeError extends AppError {
     super(400, 'ORDER_TOTAL_TOO_LARGE', 'O valor total da compra passa do limite permitido');
   }
 }
+
+export class OrderNotFoundError extends AppError {
+  constructor(orderId: number) {
+    super(404, 'ORDER_NOT_FOUND', `Compra não encontrada: ${orderId}`, [{ orderId }]);
+  }
+}
