@@ -1,5 +1,5 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
-import type { Order, Paginated, Product } from '@/types/api';
+import type { Order, Paginated, Product, ProductInput } from '@/types/api';
 
 interface ListProductsParams {
   search?: string;
@@ -31,6 +31,14 @@ export const api = createApi({
     getProduct: build.query<Product, number>({
       query: (id) => `/products/${id}`,
     }),
+    createProduct: build.mutation<Product, ProductInput>({
+      query: (input) => ({ url: '/products', method: 'POST', body: input }),
+      invalidatesTags: ['Products'],
+    }),
+    updateProduct: build.mutation<Product, { id: number; changes: Partial<ProductInput> }>({
+      query: ({ id, changes }) => ({ url: `/products/${id}`, method: 'PUT', body: changes }),
+      invalidatesTags: ['Products'],
+    }),
     createOrder: build.mutation<Order, OrderItemInput[]>({
       query: (items) => ({ url: '/orders', method: 'POST', body: { items } }),
       // Uma compra recusada também indica que o estoque na tela está velho, então a lista é recarregada.
@@ -43,4 +51,10 @@ export const api = createApi({
   }),
 });
 
-export const { useGetProductsQuery, useGetOrdersQuery, useCreateOrderMutation } = api;
+export const {
+  useGetProductsQuery,
+  useCreateProductMutation,
+  useUpdateProductMutation,
+  useGetOrdersQuery,
+  useCreateOrderMutation,
+} = api;

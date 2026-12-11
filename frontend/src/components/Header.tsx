@@ -12,6 +12,7 @@ import { CartButton } from './cart/CartButton';
 const pages = [
   { href: '/', label: 'Produtos' },
   { href: '/pedidos', label: 'Compras' },
+  { href: '/admin', label: 'Administração' },
 ];
 
 export function Header() {

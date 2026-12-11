@@ -5,6 +5,9 @@ export interface Product {
   stock: number;
 }
 
+/** Campos que a administração pode cadastrar e editar. */
+export type ProductInput = Pick<Product, 'name' | 'priceCents' | 'stock'>;
+
 export interface OrderItem {
   productId: number;
   productName: string;
