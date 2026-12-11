@@ -20,6 +20,8 @@ services:
 
   backend:
     build: ./backend
+    # Repassa o sinal de parada ao Node, que sozinho ignoraria e demoraria 10s para encerrar
+    init: true
     environment:
       PORT: 3001
       DATABASE_URL: postgres://${POSTGRES_USER:-mercado}:${POSTGRES_PASSWORD:-mercado}@db:5432/${POSTGRES_DB:-mercado}
