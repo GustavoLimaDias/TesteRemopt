@@ -243,4 +243,4 @@ docker-compose.yml
 - **Busca sem diferenciar acentos** ("acucar" encontrar "Açúcar"), com a extensão `unaccent` do Postgres.
 - **Logs estruturados** e métricas.
 
-`npm audit` no backend aponta um alerta moderado no `uuid`, trazido pelo Sequelize 6. Ele afeta só funções do `uuid` que recebem um buffer, e este projeto não usa UUID. A correção sugerida pelo npm é voltar ao Sequelize 3, então o alerta foi mantido.
+`npm audit` no backend aponta um alerta moderado no `uuid`, trazido pelo Sequelize 6. Ele afeta só as funções v3, v5 e v6 quando recebem um buffer, e o Sequelize usa apenas a v1 e a v4, sem buffer. A correção sugerida pelo npm é voltar ao Sequelize 3, então o alerta foi mantido.
