@@ -9,7 +9,10 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { CartButton } from './cart/CartButton';
 
-const pages = [{ href: '/', label: 'Produtos' }];
+const pages = [
+  { href: '/', label: 'Produtos' },
+  { href: '/pedidos', label: 'Compras' },
+];
 
 export function Header() {
   const pathname = usePathname();

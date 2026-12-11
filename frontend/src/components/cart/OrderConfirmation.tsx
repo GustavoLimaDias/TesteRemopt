@@ -5,6 +5,7 @@ import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
 import DialogTitle from '@mui/material/DialogTitle';
 import Typography from '@mui/material/Typography';
+import Link from 'next/link';
 import type { Order } from '@/types/api';
 import { formatCents } from '@/utils/money';
 
@@ -36,6 +37,9 @@ export function OrderConfirmation({ order, open, onClose }: OrderConfirmationPro
         </Typography>
       </DialogContent>
       <DialogActions sx={{ px: 3, pb: 2 }}>
+        <Button component={Link} href="/pedidos" onClick={onClose}>
+          Ver compras
+        </Button>
         <Button variant="contained" onClick={onClose} autoFocus>
           Continuar comprando
         </Button>
