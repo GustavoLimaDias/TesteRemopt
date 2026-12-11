@@ -85,5 +85,11 @@ services:
       db-test:
         condition: service_healthy
 
+  frontend-test:
+    build:
+      context: ./frontend
+      target: test
+    profiles: [test]
+
 volumes:
   db-data:

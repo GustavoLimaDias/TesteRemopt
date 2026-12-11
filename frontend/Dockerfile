@@ -4,6 +4,10 @@ ENV NEXT_TELEMETRY_DISABLED=1
 COPY package.json package-lock.json ./
 RUN npm ci
 
+FROM deps AS test
+COPY . .
+CMD ["npm", "test"]
+
 FROM deps AS build
 # O Next grava o destino do proxy /api durante o build, por isso é um argumento e não uma variável de execução
 ARG API_URL=http://backend:3001
