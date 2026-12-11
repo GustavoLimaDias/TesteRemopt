@@ -11,15 +11,17 @@ export function useProductSearch(pageSize: number) {
 
   // Espera a pessoa parar de digitar, para não fazer uma requisição por tecla.
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setSearch(searchText.trim());
-      // Os resultados mudaram, então a página atual pode nem existir mais.
-      setPage(1);
-    }, DEBOUNCE_MS);
+    const timer = setTimeout(() => setSearch(searchText.trim()), DEBOUNCE_MS);
     return () => clearTimeout(timer);
   }, [searchText]);
 
   const query = useGetProductsQuery({ search, page, limit: pageSize });
 
-  return { searchText, setSearchText, search, setPage, query };
+  function changeSearchText(text: string) {
+    setSearchText(text);
+    // Os resultados vão mudar, e a página atual pode nem existir neles.
+    setPage(1);
+  }
+
+  return { searchText, setSearchText: changeSearchText, search, setPage, query };
 }
