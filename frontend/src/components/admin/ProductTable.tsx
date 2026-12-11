@@ -17,7 +17,10 @@ interface ProductTableProps {
 export function ProductTable({ products, onEdit }: ProductTableProps) {
   return (
     <TableContainer component={Paper} variant="outlined">
-      <Table aria-label="Produtos cadastrados">
+      <Table
+        aria-label="Produtos cadastrados"
+        sx={{ '& .MuiTableCell-root': { px: { xs: 1, sm: 2 } } }}
+      >
         <TableHead>
           <TableRow>
             <TableCell>Produto</TableCell>
@@ -34,7 +37,7 @@ export function ProductTable({ products, onEdit }: ProductTableProps) {
                 {formatCents(product.priceCents)}
               </TableCell>
               <TableCell align="right">{product.stock}</TableCell>
-              <TableCell align="right" padding="none" sx={{ pr: 1 }}>
+              <TableCell align="right" padding="none">
                 <Button aria-label={`Editar ${product.name}`} onClick={() => onEdit(product)}>
                   Editar
                 </Button>
