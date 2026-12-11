@@ -42,6 +42,9 @@ const cartSlice = createSlice({
     itemRemoved(state, action: PayloadAction<number>) {
       state.items = state.items.filter((item) => item.product.id !== action.payload);
     },
+    cartRestored(state, action: PayloadAction<CartItem[]>) {
+      state.items = action.payload;
+    },
     cartCleared(state) {
       state.items = [];
     },
@@ -68,6 +71,7 @@ export const {
   itemAdded,
   quantityChanged,
   itemRemoved,
+  cartRestored,
   cartCleared,
   productsRefreshed,
   cartOpened,
